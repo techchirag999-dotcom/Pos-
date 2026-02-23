@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #f59e0b;
+  --primary-glow: rgba(245, 158, 11, 0.5);
+  --bg-main: #020617;
+  --bg-card: rgba(15, 23, 42, 0.45);
+  --bg-nav: rgba(2, 6, 23, 0.9);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-ui: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-glow: rgba(255, 255, 255, 0.03);
+}
+
+.theme-light {
+  --bg-main: #f8fafc;
+  --bg-card: rgba(255, 255, 255, 0.75);
+  --bg-nav: rgba(255, 255, 255, 0.95);
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-ui: rgba(0, 0, 0, 0.08);
+  --glass-border: rgba(0, 0, 0, 0.06);
+  --glass-glow: rgba(0, 0, 0, 0.02);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--bg-main);
+  background-attachment: fixed;
+  margin: 0;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  color: var(--text-main);
+  transition: background-color 0.6s ease;
+  -webkit-tap-highlight-color: transparent;
+  letter-spacing: -0.01em;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: -1;
+  background: 
+    radial-gradient(circle at 15% 15%, rgba(245, 158, 11, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 85% 85%, rgba(99, 102, 241, 0.05) 0%, transparent 40%),
+    linear-gradient(135deg, #020617 0%, #0f172a 50%, #020617 100%);
+  pointer-events: none;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.glass-nav {
+  backdrop-filter: blur(50px) saturate(200%);
+  background: var(--bg-nav);
+  border-bottom: 1px solid var(--border-ui);
+  box-shadow: 0 15px 50px -15px rgba(0, 0, 0, 0.3);
+}
+
+.glass-card {
+  backdrop-filter: blur(40px) saturate(200%);
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  box-shadow: 
+    0 15px 50px -15px rgba(0, 0, 0, 0.4),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.05);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 25px 80px -20px rgba(0, 0, 0, 0.6);
+  transform: translateY(-4px) scale(1.01);
+}
+
+.logo-font {
+  font-family: 'Dancing Script', cursive;
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.premium-btn-flow {
+  position: relative;
+  background: linear-gradient(90deg, #f59e0b, #fbbf24, #d97706, #f59e0b);
+  background-size: 200% 100%;
+  animation: shimmer 5s linear infinite;
+  box-shadow: 0 15px 45px -10px rgba(245, 158, 11, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 200% 0%; }
+}
+
+.premium-btn-flow:active { transform: scale(0.96); box-shadow: 0 8px 25px -5px rgba(245, 158, 11, 0.5); }
+
+.custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-enter { animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.pb-safe-bottom {
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+}
+
+.veg-indicator {
+  width: 14px; height: 14px; border: 1.5px solid #10b981; 
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(16, 185, 129, 0.1);
+  border-radius: 3px;
+}
+.veg-indicator div { width: 6px; height: 6px; border-radius: 50%; background: #10b981; }
+
+.nonveg-indicator {
+  width: 14px; height: 14px; border: 1.5px solid #ef4444; 
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(239, 68, 68, 0.1);
+  border-radius: 3px;
+}
+.nonveg-indicator div { 
+  width: 0; height: 0; 
+  border-left: 4.5px solid transparent; border-right: 4.5px solid transparent; 
+  border-bottom: 8px solid #ef4444; 
+}
